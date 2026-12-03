@@ -98,6 +98,27 @@ footer li{list-style:none;margin:5px 0}footer ul{padding:0}
 .q{display:flex;align-items:center;gap:8px;margin-top:4px}.q button{width:26px;height:26px;border-radius:50%;border:1px solid var(--g);background:none;color:var(--bg)}
 .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--bg);color:var(--bk);padding:10px 22px;border-radius:30px;font-weight:700;z-index:120;font-family:system-ui,sans-serif}
 .empty{text-align:center;color:#999;padding:30px;grid-column:1/-1}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.q .rm{margin-left:auto;border:0;width:auto;font-size:12px;color:#ff8a8a;text-decoration:underline}
+.ts{font-size:14px}.ts>div{display:flex;justify-content:space-between;margin:4px 0;color:var(--ch)}.ts .tt{font-size:18px;color:var(--w);border-top:1px solid #d4af3744;padding-top:8px;margin-top:8px}.ts .tt b{color:var(--bg)}.ts p{font-size:12px;color:var(--bg)}
+.co{position:fixed;inset:0;z-index:110;background:var(--bk);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 0 calc(40px + env(safe-area-inset-bottom,0px));font-family:system-ui,sans-serif}
+.coh{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cog{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.box{background:var(--rb);border:1px solid #d4af3744;border-radius:16px;padding:22px;margin-bottom:20px}
+.box h3{color:var(--bg);margin-bottom:14px;font-family:Georgia,serif}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.fld{margin-bottom:14px}.fld label{display:block;font-size:13px;color:var(--ch);margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;background:var(--dg);border:1px solid #d4af3755;color:var(--w);padding:11px 14px;border-radius:10px;outline:0;font-size:16px;font-family:inherit}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--bg)}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#ff6b6b}
+.er{color:#ff8a8a;font-size:12.5px;margin-top:4px}
+.po{display:flex;gap:12px;align-items:flex-start;border:1px solid #d4af3744;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.po.on{border-color:var(--bg);background:#2a2208}.po input{margin-top:5px;accent-color:var(--g)}.po small{display:block;color:#aaa}
+.note{background:#2a2208;border:1px solid var(--g);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ch);margin:10px 0}
+.alert{background:#3a1111;border:1px solid #ff6b6b;color:#ffb3b3;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px}
+.oi{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff14;font-size:14px}.oi .e{font-size:28px}.oi div{flex:1}.oi b{color:var(--bg);white-space:nowrap}
+.ref{font-size:clamp(20px,5vw,30px);letter-spacing:2px;color:var(--bg);font-weight:800;margin:6px 0}
+@media(max-width:760px){.cog{grid-template-columns:1fr}.fr{grid-template-columns:1fr}}
 @media(max-width:860px){
 .links{position:absolute;top:calc(72px + env(safe-area-inset-top,0px));left:0;right:0;background:var(--bk);flex-direction:column;padding:16px 20px;margin:0;border-bottom:1px solid var(--g);display:none}
 .links.open{display:flex}.burger{display:block}.bn{grid-template-columns:1fr}
@@ -210,16 +231,95 @@ function Campaigns(){
  return <section><div className="wrap"><h2 className="gold">SPECIAL DECEMBER CAMPAIGNS</h2><p className="sub">More ways to save this season</p>
   <div className="grid camp">{C.map(([t,e,d])=><div key={t}><span>{e}</span><h4>{t}</h4><p className="sans" style={{fontSize:13,color:'#bbb',marginBottom:14}}>{d}</p><a href="#products"><button className="btn">Explore</button></a></div>)}</div></div></section>;
 }
-function CartDrawer({cart,setCart,close}){
- const total=cart.reduce((a,c)=>a+c.price*c.n,0);
+const FREE_OVER=25000,DELIVERY_FEE=2500;
+const calc=cart=>{const items=cart.reduce((a,c)=>a+c.n,0),sub=cart.reduce((a,c)=>a+c.price*c.n,0),ship=sub===0||sub>=FREE_OVER?0:DELIVERY_FEE;return{items,sub,ship,total:sub+ship}};
+const Totals=({t})=><div className="ts"><div><span>Subtotal ({t.items} {t.items===1?'item':'items'})</span><span>{ngn(t.sub)}</span></div><div><span>Delivery</span><span>{t.ship?ngn(t.ship):'FREE'}</span></div><div className="tt"><span>Total</span><b>{ngn(t.total)}</b></div>{t.ship>0&&<p>Add {ngn(FREE_OVER-t.sub)} more for free delivery</p>}</div>;
+function CartDrawer({cart,setCart,close,checkout}){
+ const t=calc(cart);
  const chg=(id,d)=>setCart(cart.map(c=>c.id===id?{...c,n:c.n+d}:c).filter(c=>c.n>0));
  return <><div className="ov" onClick={close}/><aside className="drawer">
-  <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}><h3 className="gold" style={{fontSize:24}}>Your Cart</h3><button className="ic" onClick={close}>✕</button></div>
+  <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}><h3 className="gold" style={{fontSize:24}}>Your Cart ({t.items})</h3><button className="ic" onClick={close}>✕</button></div>
   <div className="items">{cart.length===0&&<p className="empty">Your cart is empty 🎁</p>}
    {cart.map(c=><div className="ci" key={c.id}><span className="e">{c.e}</span><div>{c.name}<br/><b>{ngn(c.price)}</b>
-    <div className="q"><button onClick={()=>chg(c.id,-1)}>−</button>{c.n}<button onClick={()=>chg(c.id,1)}>+</button></div></div></div>)}</div>
-  <div style={{display:'flex',justifyContent:'space-between',fontSize:18,marginBottom:12}}><span>Total</span><b style={{color:'var(--bg)'}}>{ngn(total)}</b></div>
-  <button className="btn" disabled={!cart.length}>CHECKOUT</button></aside></>;
+    <div className="q"><button onClick={()=>chg(c.id,-1)}>−</button>{c.n}<button onClick={()=>chg(c.id,1)}>+</button><button className="rm" onClick={()=>chg(c.id,-c.n)}>Remove</button></div></div></div>)}</div>
+  <div style={{marginBottom:12}}><Totals t={t}/></div>
+  <button className="btn" disabled={!cart.length} onClick={checkout}>CHECKOUT</button></aside></>;
+}
+const STATES=['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT Abuja','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'];
+/* PAYSTACK: set to your backend endpoint, e.g. 'https://your-server.com/api/paystack/initialize'.
+   The backend (holding the SECRET key) must recompute the amount from its own prices, call Paystack's
+   Initialize Transaction API, and return {authorization_url}. Never put a secret key in this file. */
+const PAYSTACK_INIT_URL=null;
+const validPhone=v=>/^(?:\+234|234|0)[789][01]\d{8}$/.test(v.replace(/[\s-]/g,''));
+const validEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+function validate(f,cart){const e={};
+ if(!cart.length)e.cart='Your cart is empty. Add a product before checking out.';
+ if(f.name.trim().split(/\s+/).filter(Boolean).length<2)e.name='Enter your full name (first and last name).';
+ if(!f.phone.trim())e.phone='Phone number is required.';else if(!validPhone(f.phone))e.phone='Enter a valid Nigerian number, e.g. 0803 123 4567 or +234 803 123 4567.';
+ if(!f.email.trim())e.email='Email address is required.';else if(!validEmail(f.email))e.email='Enter a valid email, e.g. name@example.com.';
+ if(f.address.trim().length<5)e.address='Enter your full delivery address.';
+ if(f.city.trim().length<2)e.city='City is required.';
+ if(!f.state)e.state='Select your state.';
+ return e}
+const makeRef=()=>{const r=Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>b.toString(36).toUpperCase().padStart(2,'0').slice(-2)).join('');return 'JDM-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+r};
+const Fld=({id,label,err,children})=><div className={'fld'+(err?' bad':'')}><label htmlFor={id}>{label}</label>{children}{err&&<p className="er" role="alert">{err}</p>}</div>;
+function Checkout({cart,setCart,close}){
+ const [f,setF]=useState({name:'',phone:'',email:'',address:'',city:'',state:'',notes:''});
+ const [pay,setPay]=useState('pod');const [touched,setTouched]=useState(false);const [busy,setBusy]=useState(false);const [formErr,setFormErr]=useState('');const [order,setOrder]=useState(null);
+ const box=React.useRef(null);
+ useEffect(()=>{document.body.style.overflow='hidden';return()=>{document.body.style.overflow=''}},[]);
+ useEffect(()=>{box.current&&box.current.scrollTo(0,0)},[order]);
+ const t=calc(cart),e=touched?validate(f,cart):{};
+ const set=k=>ev=>setF({...f,[k]:ev.target.value});
+ async function submit(ev){ev.preventDefault();setTouched(true);setFormErr('');
+  if(Object.keys(validate(f,cart)).length){setTimeout(()=>{const b=document.querySelector('.co .fld.bad');b&&b.scrollIntoView({block:'center',behavior:'smooth'})},50);return}
+  const ref=makeRef();
+  const o={ref,items:cart.map(c=>({...c})),t,f:{...f},pay,placed:new Date().toLocaleString('en-NG')};
+  if(pay==='online'&&PAYSTACK_INIT_URL){setBusy(true);
+   try{const r=await fetch(PAYSTACK_INIT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reference:ref,email:f.email.trim(),items:cart.map(c=>({id:c.id,qty:c.n}))})});
+    const d=await r.json();if(!d.authorization_url)throw new Error('no url');window.location.href=d.authorization_url;return}
+   catch(x){setBusy(false);setFormErr('We couldn’t start the online payment. Please try again or choose Pay on Delivery.');return}}
+  setOrder(o);setCart([])}
+ if(order){const first=order.f.name.trim().split(/\s+/)[0];
+  return <div className="co" ref={box}><div className="wrap" style={{maxWidth:880}}>
+   <div className="coh"><div className="logo gold">JUMIA</div><button className="ic" onClick={close} aria-label="Close">✕</button></div>
+   <div className="box" style={{textAlign:'center'}}><div style={{fontSize:54}}>✅</div><h2 className="gold">Order Confirmed!</h2>
+    <p>Thank you, {first}! Your order reference is</p><div className="ref">{order.ref}</div>
+    <p style={{fontSize:13,color:'#aaa'}}>Placed {order.placed}</p>
+    <div className="note">{order.pay==='pod'?`Pay on Delivery: please have ${ngn(order.t.total)} ready when your order arrives.`:`Online Payment (demo): no payment has been taken. Real card payments need the Paystack backend to be connected.`}</div>
+    <div className="note">This is a demonstration order and has not been sent to a real store.</div></div>
+   <div className="cog"><div className="box"><h3>Order Summary</h3>
+     {order.items.map(c=><div className="oi" key={c.id}><span className="e">{c.e}</span><div>{c.name}<br/><span style={{color:'#aaa'}}>Qty {c.n} × {ngn(c.price)}</span></div><b>{ngn(c.price*c.n)}</b></div>)}
+     <div style={{marginTop:12}}><Totals t={order.t}/></div></div>
+    <div className="box"><h3>Delivery Details</h3><p style={{lineHeight:1.8}}><b>{order.f.name}</b><br/>{order.f.phone}<br/>{order.f.email}<br/>{order.f.address}<br/>{order.f.city}, {order.f.state}{order.f.notes&&<><br/><i>Note: {order.f.notes}</i></>}</p>
+     <p style={{marginTop:10,color:'var(--ch)'}}>Payment: {order.pay==='pod'?'Pay on Delivery':'Online Payment (demo)'}</p>
+     <button className="btn" style={{width:'100%',marginTop:16}} onClick={close}>CONTINUE SHOPPING</button></div></div></div></div>}
+ return <div className="co" ref={box}><div className="wrap" style={{maxWidth:980}}>
+  <div className="coh"><div><div className="logo gold">JUMIA</div><h2 className="gold" style={{textAlign:'left',margin:0,fontSize:26}}>Checkout</h2></div><button className="btn o" onClick={close}>← Back to shopping</button></div>
+  <form className="cog" onSubmit={submit} noValidate>
+   <div>
+    <div className="box"><h3>Delivery Details</h3>
+     {!cart.length&&<div className="alert">Your cart is empty. Add a product before checking out.</div>}
+     <Fld id="name" label="Full name *" err={e.name}><input id="name" autoComplete="name" value={f.name} onChange={set('name')} placeholder="e.g. Chinedu Okafor"/></Fld>
+     <div className="fr"><Fld id="phone" label="Phone number *" err={e.phone}><input id="phone" type="tel" inputMode="tel" autoComplete="tel" value={f.phone} onChange={set('phone')} placeholder="0803 123 4567"/></Fld>
+     <Fld id="email" label="Email address *" err={e.email}><input id="email" type="email" autoComplete="email" value={f.email} onChange={set('email')} placeholder="name@example.com"/></Fld></div>
+     <Fld id="address" label="Delivery address *" err={e.address}><input id="address" autoComplete="street-address" value={f.address} onChange={set('address')} placeholder="House number, street, area"/></Fld>
+     <div className="fr"><Fld id="city" label="City *" err={e.city}><input id="city" autoComplete="address-level2" value={f.city} onChange={set('city')} placeholder="e.g. Ikeja"/></Fld>
+     <Fld id="state" label="State *" err={e.state}><select id="state" value={f.state} onChange={set('state')}><option value="">Select state</option>{STATES.map(s=><option key={s}>{s}</option>)}</select></Fld></div>
+     <Fld id="notes" label="Delivery notes (optional)"><input id="notes" value={f.notes} onChange={set('notes')} placeholder="Landmark or instructions"/></Fld></div>
+    <div className="box"><h3>Payment Method</h3>
+     <label className={'po '+(pay==='pod'?'on':'')}><input type="radio" name="pay" checked={pay==='pod'} onChange={()=>setPay('pod')}/><span><b>Pay on Delivery</b><small>Pay in cash or by transfer when your order arrives.</small></span></label>
+     <label className={'po '+(pay==='online'?'on':'')}><input type="radio" name="pay" checked={pay==='online'} onChange={()=>setPay('online')}/><span><b>Online Payment</b><small>Card, bank transfer or USSD via Paystack.</small></span></label>
+     {pay==='online'&&<div className="note">{PAYSTACK_INIT_URL?'You will be redirected to Paystack’s secure page to complete payment.':'Demo mode: no real payment is processed. To accept real payments, connect a Paystack backend (see PAYSTACK_INIT_URL in the code); secret keys must stay on your server.'}</div>}</div>
+   </div>
+   <div className="box" style={{position:'sticky',top:12}}><h3>Order Summary</h3>
+    {cart.length===0&&<p style={{color:'#999'}}>No items yet.</p>}
+    {cart.map(c=><div className="oi" key={c.id}><span className="e">{c.e}</span><div>{c.name}<br/><span style={{color:'#aaa'}}>Qty {c.n} × {ngn(c.price)}</span></div><b>{ngn(c.price*c.n)}</b></div>)}
+    <div style={{marginTop:12}}><Totals t={t}/></div>
+    {formErr&&<div className="alert" role="alert" style={{marginTop:12}}>{formErr}</div>}
+    {touched&&Object.keys(e).length>0&&<div className="alert" role="alert" style={{marginTop:12}}>Please fix the highlighted fields above.</div>}
+    <button className="btn" type="submit" disabled={busy||!cart.length} style={{width:'100%',marginTop:14}}>{busy?'PLEASE WAIT…':'PLACE ORDER · '+ngn(t.total)}</button></div>
+  </form></div></div>;
 }
 function Footer(){
  const [em,setEm]=useState('');const [ok,setOk]=useState(false);
@@ -233,7 +333,7 @@ function Footer(){
  </div><div className="copy">© 2026 December Mega Sale · A Jumia-inspired design concept. All rights reserved.</div></div></footer>;
 }
 function App(){
- const [cart,setCart]=useState([]);const [wishlist,setW]=useState([]);const [q,setQ]=useState('');const [cat,setCat]=useState(null);const [open,setOpen]=useState(false);const [toast,setToast]=useState('');
+ const [cart,setCart]=useState([]);const [wishlist,setW]=useState([]);const [q,setQ]=useState('');const [cat,setCat]=useState(null);const [open,setOpen]=useState(false);const [co,setCo]=useState(false);const [toast,setToast]=useState('');
  const say=m=>{setToast(m);setTimeout(()=>setToast(''),1600)};
  const add=p=>{setCart(c=>c.find(x=>x.id===p.id)?c.map(x=>x.id===p.id?{...x,n:x.n+1}:x):[...c,{...p,n:1}]);say('Added to cart 🛍️')};
  const toggle=id=>setW(w=>w.includes(id)?w.filter(x=>x!==id):[...w,id]);
@@ -245,7 +345,8 @@ function App(){
   <Categories cat={cat} setCat={setCat}/>
   <Products list={list} add={add} wishlist={wishlist} toggle={toggle} cat={cat} setCat={setCat} q={q}/>
   <Gifts setQ={setQ}/><Campaigns/><Footer/>
-  {open&&<CartDrawer cart={cart} setCart={setCart} close={()=>setOpen(false)}/>}
+  {open&&<CartDrawer cart={cart} setCart={setCart} close={()=>setOpen(false)} checkout={()=>{setOpen(false);setCo(true)}}/>}
+  {co&&<Checkout cart={cart} setCart={setCart} close={()=>setCo(false)}/>}
   {toast&&<div className="toast">{toast}</div>}
  </>;
 }
