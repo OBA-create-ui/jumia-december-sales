@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>December Mega Sale | Black &amp; Gold</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.25.6/babel.min.js"></script>
+<style>
+:root{--bk:#080808;--rb:#121212;--g:#D4AF37;--bg:#FFD700;--ch:#F5E6B3;--w:#fff;--dg:#242424;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bk);color:var(--w);font-family:Georgia,'Times New Roman',serif;line-height:1.5;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer}
+.sans,button,input,.nav a,.tag{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.gold{background:linear-gradient(90deg,var(--g),var(--bg),var(--ch),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+section{padding:56px 0}
+h2{font-size:clamp(26px,4vw,40px);letter-spacing:1px;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:var(--ch);opacity:.8;margin-bottom:32px;font-family:system-ui,sans-serif}
+.btn{background:linear-gradient(135deg,var(--g),var(--bg));color:var(--bk);border:0;padding:12px 26px;border-radius:30px;font-weight:700;letter-spacing:1px;transition:.25s;box-shadow:0 0 18px #d4af3755}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 30px #ffd700aa}
+.btn.o{background:none;color:var(--bg);border:1px solid var(--g);box-shadow:none}
+header{position:sticky;top:0;z-index:50;background:#080808f2;backdrop-filter:blur(8px);border-bottom:1px solid #d4af3744;padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;gap:20px;height:72px}
+.logo{font-size:26px;font-weight:900;letter-spacing:3px;font-family:system-ui,sans-serif}
+.links{display:flex;gap:18px;margin-left:12px}
+.links a{color:var(--ch);text-decoration:none;font-size:14px;transition:.2s}.links a:hover{color:var(--bg)}
+.search{flex:1;max-width:340px;margin-left:auto}
+.search input{width:100%;background:var(--dg);border:1px solid #d4af3755;color:var(--w);padding:10px 16px;border-radius:30px;outline:0}
+.search input:focus{border-color:var(--bg)}
+.ic{background:none;border:0;color:var(--ch);font-size:20px;position:relative;padding:4px}
+.ic b{position:absolute;top:-4px;right:-6px;background:var(--bg);color:var(--bk);font-size:11px;border-radius:10px;padding:0 5px}
+.burger{display:none}
+.hero{position:relative;text-align:center;padding:90px 0 70px;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#3a2e0a 0,var(--bk) 65%)}
+.lights{position:absolute;top:0;left:0;right:0;height:30px;display:flex;justify-content:space-around}
+.lights i{width:10px;height:10px;border-radius:50%;margin-top:8px;background:var(--bg);box-shadow:0 0 12px 3px var(--g);animation:tw 2s infinite}
+.lights i:nth-child(odd){animation-delay:1s;background:var(--ch)}
+@keyframes tw{50%{opacity:.25}}
+.p{position:absolute;color:var(--bg);animation:fl 7s linear infinite;opacity:0}
+@keyframes fl{0%{transform:translateY(40px);opacity:0}20%{opacity:.9}100%{transform:translateY(-420px) rotate(180deg);opacity:0}}
+.hero h1{font-size:clamp(40px,9vw,92px);line-height:1.05;letter-spacing:2px}
+.tag{color:var(--ch);font-size:clamp(16px,2.4vw,22px);margin:16px 0}
+.off{font-size:clamp(28px,5vw,52px);font-weight:900;color:var(--bk);display:inline-block;background:linear-gradient(135deg,var(--g),var(--bg));padding:6px 28px;border-radius:8px;margin:12px 0 24px;transform:rotate(-2deg);font-family:system-ui,sans-serif}
+.cd{display:flex;gap:12px;justify-content:center;margin:26px 0}
+.cd div{background:var(--rb);border:1px solid var(--g);border-radius:12px;min-width:68px;padding:10px 6px;box-shadow:0 0 16px #d4af3733}
+.cd b{display:block;font-size:28px;color:var(--bg);font-family:system-ui,sans-serif}.cd span{font-size:11px;letter-spacing:2px;color:var(--ch);font-family:system-ui,sans-serif}
+.emojis{font-size:clamp(36px,6vw,64px);margin-bottom:10px;letter-spacing:12px}
+.grid{display:grid;gap:20px}
+.bn{grid-template-columns:repeat(3,1fr)}
+.banner{border-radius:16px;padding:26px;min-height:170px;position:relative;overflow:hidden;border:1px solid #d4af3755;display:flex;flex-direction:column;justify-content:flex-end;transition:.3s}
+.banner:hover{transform:translateY(-4px);box-shadow:0 8px 30px #d4af3733}
+.banner .big{position:absolute;right:12px;top:6px;font-size:80px;opacity:.9}
+.banner h3{font-size:22px}.banner p{font-size:14px;color:var(--ch);margin:4px 0 12px;font-family:system-ui,sans-serif}
+.banner .btn{align-self:flex-start;padding:8px 18px;font-size:13px}
+.flash{background:linear-gradient(180deg,var(--bk),#1a1505,var(--bk))}
+.fh{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.fh h2{margin:0}.fh .cd{margin:0}.fh .cd div{min-width:54px;padding:6px}.fh .cd b{font-size:20px}
+.cats{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.cat{background:var(--rb);border:1px solid #d4af3733;border-radius:16px;padding:26px 10px;text-align:center;color:var(--w);transition:.3s;font-family:system-ui,sans-serif}
+.cat span{display:block;font-size:46px;transition:.3s}
+.cat:hover,.cat.on{border-color:var(--bg);background:linear-gradient(160deg,#2a2208,var(--rb));box-shadow:0 0 24px #d4af3755;transform:translateY(-4px)}
+.cat:hover span{transform:scale(1.25) rotate(-6deg)}
+.prods{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--rb);border:1px solid #ffffff14;border-radius:16px;overflow:hidden;position:relative;transition:.3s;font-family:system-ui,sans-serif}
+.card:hover{border-color:var(--g);transform:translateY(-5px);box-shadow:0 10px 30px #d4af3733}
+.img{height:150px;display:grid;place-items:center;font-size:68px;background:radial-gradient(circle,#3a2e0a,var(--dg))}
+.badge{position:absolute;top:10px;left:10px;background:var(--bg);color:var(--bk);font-weight:800;font-size:12px;padding:3px 9px;border-radius:20px}
+.wish{position:absolute;top:8px;right:8px;background:#000a;border:0;color:var(--w);width:34px;height:34px;border-radius:50%;font-size:17px}
+.wish.on{color:#ff4d6d}
+.cb{padding:14px}.cb h4{font-size:15px;font-weight:600;min-height:40px}
+.st{color:var(--bg);font-size:13px;letter-spacing:1px}
+.pr{margin:6px 0 10px}.pr b{color:var(--bg);font-size:19px}.pr s{color:#888;font-size:13px;margin-left:8px}
+.bar{height:7px;background:var(--dg);border-radius:6px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--bg))}
+.sold{font-size:12px;color:var(--ch)}
+.card .btn{width:100%;padding:9px;font-size:13px}
+.gifts{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.gift{border-radius:16px;padding:28px 12px;text-align:center;background:linear-gradient(145deg,#2d2409,var(--rb));border:1px solid #d4af3744;transition:.3s;font-family:system-ui,sans-serif}
+.gift:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 0 26px #ffd70044}
+.gift span{font-size:44px;display:block}.gift h4{margin-top:8px;color:var(--ch)}
+.camp{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.camp>div{border:1px dashed var(--g);border-radius:16px;padding:24px;text-align:center;background:var(--rb);transition:.3s}
+.camp>div:hover{background:#1f1805}
+.camp h4{color:var(--bg);margin:6px 0 14px;font-size:18px}.camp span{font-size:38px}
+footer{background:var(--bk);border-top:2px solid var(--g);padding:50px 0 20px;font-family:system-ui,sans-serif;font-size:14px;color:#bbb}
+.fg{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+footer h5{color:var(--bg);font-size:15px;letter-spacing:1px;margin-bottom:10px;font-family:Georgia,serif}
+footer li{list-style:none;margin:5px 0}footer ul{padding:0}
+.soc{display:flex;gap:10px;margin-top:10px}.soc a{width:36px;height:36px;border:1px solid var(--g);border-radius:50%;display:grid;place-items:center;color:var(--bg);text-decoration:none;font-weight:700}
+.nl{display:flex;gap:6px;margin-top:8px}.nl input{flex:1;min-width:0;background:var(--dg);border:1px solid #d4af3755;color:var(--w);padding:9px 12px;border-radius:20px}
+.copy{text-align:center;margin-top:30px;padding-top:16px;border-top:1px solid #ffffff14;font-size:12px}
+.ov{position:fixed;inset:0;background:#000b;z-index:90}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--rb);z-index:100;border-left:1px solid var(--g);display:flex;flex-direction:column;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));font-family:system-ui,sans-serif}
+.items{flex:1;overflow:auto;margin:14px 0}
+.ci{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff14}
+.ci .e{font-size:34px}.ci div{flex:1;font-size:14px}.ci b{color:var(--bg)}
+.q{display:flex;align-items:center;gap:8px;margin-top:4px}.q button{width:26px;height:26px;border-radius:50%;border:1px solid var(--g);background:none;color:var(--bg)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--bg);color:var(--bk);padding:10px 22px;border-radius:30px;font-weight:700;z-index:120;font-family:system-ui,sans-serif}
+.empty{text-align:center;color:#999;padding:30px;grid-column:1/-1}
+@media(max-width:860px){
+.links{position:absolute;top:calc(72px + env(safe-area-inset-top,0px));left:0;right:0;background:var(--bk);flex-direction:column;padding:16px 20px;margin:0;border-bottom:1px solid var(--g);display:none}
+.links.open{display:flex}.burger{display:block}.bn{grid-template-columns:1fr}
+.search{max-width:none}.logo{font-size:20px}.nav{gap:10px}}
+@media(max-width:520px){.cd{gap:6px}.cd div{min-width:58px}.prods{grid-template-columns:repeat(2,1fr)}.img{height:110px;font-size:50px}.cb h4{font-size:13px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useMemo}=React;
+const ngn=n=>'₦'+n.toLocaleString('en-NG');
+const CATS=[['Smartphones & Tablets','📱'],['Electronics','📺'],['Fashion','👗'],['Shoes & Bags','👟'],['Home & Kitchen','🍳'],['Beauty & Personal Care','💄'],['Gaming','🎮'],['Groceries','🛒'],['Computers & Accessories','💻']];
+const P=[
+[1,'Smartphone 128GB Dual SIM','📱',0,185000,129500,4.5,72],
+[2,'55" Smart 4K LED TV','📺',1,420000,289000,4.6,58],
+[3,'Wireless Noise-Cancelling Headphones','🎧',1,65000,38900,4.4,81],
+[4,'Ankara Christmas Gown','👗',2,28000,16800,4.3,45],
+[5,'Men’s Leather Sneakers','👟',3,45000,26900,4.5,63],
+[6,'Designer Handbag','👜',3,52000,31200,4.2,38],
+[7,'Air Fryer 5L Digital','🍳',4,78000,46800,4.7,90],
+[8,'Luxury Perfume Gift Set','💄',5,35000,19900,4.6,67],
+[9,'Gaming Console + 2 Controllers','🎮',6,390000,299000,4.8,49],
+[10,'Premium Rice 50kg Bag','🛒',7,95000,76000,4.4,76],
+[11,'14" Laptop 8GB/512GB SSD','💻',8,520000,365000,4.5,54],
+[12,'Smart Watch Series X','⌚',0,55000,29900,4.3,88],
+[13,'Hair Dryer Pro 2200W','💄',5,24000,13900,4.1,41],
+[14,'Blender 1.5L Heavy Duty','🍳',4,32000,19500,4.4,69],
+[15,'Kids Remote Control Car','🚗',6,18000,9800,4.6,77],
+[16,'Wireless Gaming Mouse','🖱️',8,22000,12500,4.5,60]
+].map(([id,name,e,cat,old,price,rate,sold])=>({id,name,e,cat,old,price,rate,sold,off:Math.round((1-price/old)*100)}));
+
+function useCountdown(target){
+ const [t,setT]=useState(0);
+ useEffect(()=>{const f=()=>setT(Math.max(0,target()-Date.now()));f();const i=setInterval(f,1000);return()=>clearInterval(i)},[]);
+ const s=Math.floor(t/1000);
+ return [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];
+}
+function Countdown({target,days=true}){
+ const v=useCountdown(target);const L=['DAYS','HRS','MIN','SEC'];
+ return <div className="cd">{v.map((n,i)=>(!days&&i===0)?null:<div key={i}><b>{String(n).padStart(2,'0')}</b><span>{L[i]}</span></div>)}</div>;
+}
+const saleEnd=()=>new Date(2026,11,31,23,59,59).getTime();
+const flashEnd=()=>{const d=new Date();d.setMinutes(0,0,0);d.setHours(Math.floor(d.getHours()/6)*6+6);return d.getTime()};
+
+function Nav({q,setQ,cart,wish,openCart}){
+ const [o,setO]=useState(false);
+ return <header><div className="wrap nav">
+  <button className="ic burger" onClick={()=>setO(!o)} aria-label="Menu">☰</button>
+  <div className="logo gold">JUMIA</div>
+  <nav className={'links nav '+(o?'open':'')} onClick={()=>setO(false)}>
+   {[['Home','#home'],['December Deals','#deals'],['Categories','#categories'],['Flash Sale','#flash'],['Gift Guide','#gifts'],['Contact','#contact']].map(([t,h])=><a key={t} href={h}>{t}</a>)}
+  </nav>
+  <div className="search"><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search products…" aria-label="Search"/></div>
+  <button className="ic" aria-label="Account">👤</button>
+  <button className="ic" aria-label="Wishlist">♡{wish.length>0&&<b>{wish.length}</b>}</button>
+  <button className="ic" onClick={openCart} aria-label="Cart">🛍{cart.length>0&&<b>{cart.reduce((a,c)=>a+c.n,0)}</b>}</button>
+ </div></header>;
+}
+function Hero(){
+ return <section className="hero" id="home" style={{padding:'90px 0 70px'}}>
+  <div className="lights">{Array.from({length:22},(_,i)=><i key={i}/>)}</div>
+  {Array.from({length:14},(_,i)=><span key={i} className="p" style={{left:(i*7+3)+'%',bottom:(i%4)*30+'px',animationDelay:(i*.6)+'s',fontSize:12+i%3*6}}>{i%2?'✦':'★'}</span>)}
+  <div className="wrap" style={{position:'relative'}}>
+   <div className="emojis">🎄🎁🛍️🎅</div>
+   <h1 className="gold">DECEMBER<br/>MEGA SALE</h1>
+   <p className="tag">Celebrate the Season. Shop More. Save Bigger!</p>
+   <div className="off">UP TO 70% OFF</div>
+   <Countdown target={saleEnd}/>
+   <a href="#deals"><button className="btn" style={{fontSize:18,padding:'14px 44px'}}>SHOP NOW</button></a>
+  </div></section>;
+}
+function Banners(){
+ const B=[['Christmas Special Offers','Up to 50% off festive favourites','🎄','linear-gradient(135deg,#3a0d0d,#121212)'],['December Mega Deals','Daily drops, unbeatable prices','💥','linear-gradient(135deg,#3a2e0a,#121212)'],['End-of-Year Clearance','Last stock, lowest prices','🏷️','linear-gradient(135deg,#1c1c1c,#3a2e0a)'],['New Year Shopping Deals','Start 2027 with big savings','🎆','linear-gradient(135deg,#0d1f3a,#121212)'],['Flash Sales','Every 6 hours, while stock lasts','⚡','linear-gradient(135deg,#4a3a05,#121212)'],['Free Delivery','Free shipping over ₦25,000','🚚','linear-gradient(135deg,#0d3a1f,#121212)']];
+ return <section id="deals"><div className="wrap"><h2 className="gold">DECEMBER DEALS</h2><p className="sub">Handpicked promotions for the season</p>
+  <div className="grid bn">{B.map(([t,d,e,bg])=><div className="banner" key={t} style={{background:bg}}><span className="big">{e}</span><h3 className="gold">{t}</h3><p>{d}</p><a href="#products"><button className="btn">Shop Now</button></a></div>)}</div></div></section>;
+}
+function Card({p,add,wish,toggle,flash}){
+ return <div className="card"><span className="badge">-{p.off}%</span>
+  <button className={'wish '+(wish?'on':'')} onClick={()=>toggle(p.id)} aria-label="Wishlist">{wish?'♥':'♡'}</button>
+  <div className="img">{p.e}</div>
+  <div className="cb"><h4>{p.name}</h4>
+   <div className="st">{'★'.repeat(Math.round(p.rate))}{'☆'.repeat(5-Math.round(p.rate))} <span style={{color:'#999'}}>{p.rate}</span></div>
+   <div className="pr"><b>{ngn(p.price)}</b><s>{ngn(p.old)}</s></div>
+   {flash&&<><div className="bar"><i style={{width:p.sold+'%'}}/></div><div className="sold">{p.sold}% sold · hurry!</div><div style={{height:10}}/></>}
+   <button className="btn" onClick={()=>add(p)}>Add to Cart</button></div></div>;
+}
+function Flash({add,wishlist,toggle}){
+ return <section className="flash" id="flash"><div className="wrap">
+  <div className="fh"><h2 className="gold">⚡ FLASH SALE</h2><span className="sans" style={{color:'var(--ch)'}}>Ends in</span><Countdown target={flashEnd} days={false}/></div>
+  <div className="grid prods">{[P[11],P[2],P[6],P[8]].map(p=><Card key={p.id} p={p} add={add} wish={wishlist.includes(p.id)} toggle={toggle} flash/>)}</div></div></section>;
+}
+function Categories({cat,setCat}){
+ return <section id="categories"><div className="wrap"><h2 className="gold">SHOP BY CATEGORY</h2><p className="sub">Tap a category to filter products below</p>
+  <div className="grid cats">{CATS.map(([n,e],i)=><button key={n} className={'cat '+(cat===i?'on':'')} onClick={()=>{setCat(cat===i?null:i);document.getElementById('products').scrollIntoView()}}><span>{e}</span>{n}</button>)}</div></div></section>;
+}
+function Products({list,add,wishlist,toggle,cat,setCat,q}){
+ return <section id="products"><div className="wrap"><h2 className="gold">FEATURED PRODUCTS</h2>
+  <p className="sub">{cat!==null?CATS[cat][0]:'All categories'}{q&&` · “${q}”`} {cat!==null&&<button className="btn o" style={{padding:'2px 12px',marginLeft:8}} onClick={()=>setCat(null)}>Clear ✕</button>}</p>
+  <div className="grid prods">{list.length?list.map(p=><Card key={p.id} p={p} add={add} wish={wishlist.includes(p.id)} toggle={toggle}/>):<div className="empty">No products found. Try another search.</div>}</div></div></section>;
+}
+function Gifts({setQ}){
+ const G=[['Gifts for Him','🧔'],['Gifts for Her','👩'],['Gifts for Kids','🧸'],['Tech Gifts','🎧'],['Luxury Gifts','💎'],['Under ₦20,000','🎁']];
+ const f={'Gifts for Him':'sneakers','Gifts for Her':'perfume','Gifts for Kids':'kids','Tech Gifts':'watch','Luxury Gifts':'handbag','Under ₦20,000':'under'};
+ return <section id="gifts" style={{background:'var(--rb)'}}><div className="wrap"><h2 className="gold">THE ULTIMATE DECEMBER GIFT GUIDE</h2><p className="sub">Find the perfect present for everyone on your list 🎅</p>
+  <div className="grid gifts">{G.map(([t,e])=><a key={t} href="#products" style={{textDecoration:'none',color:'inherit'}} onClick={()=>setQ(f[t])}><div className="gift"><span>{e}</span><h4>{t}</h4></div></a>)}</div></div></section>;
+}
+function Campaigns(){
+ const C=[['12 Days of Christmas Deals','🎅','New deals every day'],['Christmas Countdown Offers','⏳','Prices drop as Christmas nears'],['Buy More, Save More','🛍️','Up to 25% extra off bundles'],['Last-Minute Christmas Shopping','🚀','Fast delivery until Dec 23'],['New Year, New Deals','🥂','Fresh offers from Dec 26']];
+ return <section><div className="wrap"><h2 className="gold">SPECIAL DECEMBER CAMPAIGNS</h2><p className="sub">More ways to save this season</p>
+  <div className="grid camp">{C.map(([t,e,d])=><div key={t}><span>{e}</span><h4>{t}</h4><p className="sans" style={{fontSize:13,color:'#bbb',marginBottom:14}}>{d}</p><a href="#products"><button className="btn">Explore</button></a></div>)}</div></div></section>;
+}
+function CartDrawer({cart,setCart,close}){
+ const total=cart.reduce((a,c)=>a+c.price*c.n,0);
+ const chg=(id,d)=>setCart(cart.map(c=>c.id===id?{...c,n:c.n+d}:c).filter(c=>c.n>0));
+ return <><div className="ov" onClick={close}/><aside className="drawer">
+  <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}><h3 className="gold" style={{fontSize:24}}>Your Cart</h3><button className="ic" onClick={close}>✕</button></div>
+  <div className="items">{cart.length===0&&<p className="empty">Your cart is empty 🎁</p>}
+   {cart.map(c=><div className="ci" key={c.id}><span className="e">{c.e}</span><div>{c.name}<br/><b>{ngn(c.price)}</b>
+    <div className="q"><button onClick={()=>chg(c.id,-1)}>−</button>{c.n}<button onClick={()=>chg(c.id,1)}>+</button></div></div></div>)}</div>
+  <div style={{display:'flex',justifyContent:'space-between',fontSize:18,marginBottom:12}}><span>Total</span><b style={{color:'var(--bg)'}}>{ngn(total)}</b></div>
+  <button className="btn" disabled={!cart.length}>CHECKOUT</button></aside></>;
+}
+function Footer(){
+ const [em,setEm]=useState('');const [ok,setOk]=useState(false);
+ return <footer id="contact"><div className="wrap"><div className="grid fg">
+  <div><h5>About the Campaign</h5><p>The December Mega Sale brings you festive savings of up to 70% across thousands of products nationwide.</p><div className="soc">{['f','𝕏','in','◎'].map(s=><a key={s} href="#home">{s}</a>)}</div></div>
+  <div><h5>Customer Support</h5><ul><li>Help Centre</li><li>Track Your Order</li><li>Live Chat</li></ul></div>
+  <div><h5>Delivery &amp; Returns</h5><ul><li>Free delivery over ₦25,000</li><li>Delivery in 1–5 business days</li><li>Returns &amp; refunds within 7 days</li></ul></div>
+  <div><h5>Contact</h5><ul><li>support@example.com</li><li>+234 800 000 0000</li><li>Lagos, Nigeria</li></ul></div>
+  <div><h5>Newsletter</h5><p>Get exclusive deals in your inbox.</p>
+   {ok?<p style={{color:'var(--bg)',marginTop:8}}>Thanks for subscribing! 🎉</p>:<div className="nl"><input type="email" value={em} onChange={e=>setEm(e.target.value)} placeholder="Your email"/><button className="btn" style={{padding:'8px 16px'}} onClick={()=>em.includes('@')&&setOk(true)}>Join</button></div>}</div>
+ </div><div className="copy">© 2026 December Mega Sale · A Jumia-inspired design concept. All rights reserved.</div></div></footer>;
+}
+function App(){
+ const [cart,setCart]=useState([]);const [wishlist,setW]=useState([]);const [q,setQ]=useState('');const [cat,setCat]=useState(null);const [open,setOpen]=useState(false);const [toast,setToast]=useState('');
+ const say=m=>{setToast(m);setTimeout(()=>setToast(''),1600)};
+ const add=p=>{setCart(c=>c.find(x=>x.id===p.id)?c.map(x=>x.id===p.id?{...x,n:x.n+1}:x):[...c,{...p,n:1}]);say('Added to cart 🛍️')};
+ const toggle=id=>setW(w=>w.includes(id)?w.filter(x=>x!==id):[...w,id]);
+ const list=useMemo(()=>P.filter(p=>(cat===null||p.cat===cat)&&(q==='under'?p.price<20000:p.name.toLowerCase().includes(q.toLowerCase()))),[q,cat]);
+ useEffect(()=>{if(q)document.getElementById('products')?.scrollIntoView()},[q]);
+ return <>
+  <Nav q={q} setQ={setQ} cart={cart} wish={wishlist} openCart={()=>setOpen(true)}/>
+  <Hero/><Banners/><Flash add={add} wishlist={wishlist} toggle={toggle}/>
+  <Categories cat={cat} setCat={setCat}/>
+  <Products list={list} add={add} wishlist={wishlist} toggle={toggle} cat={cat} setCat={setCat} q={q}/>
+  <Gifts setQ={setQ}/><Campaigns/><Footer/>
+  {open&&<CartDrawer cart={cart} setCart={setCart} close={()=>setOpen(false)}/>}
+  {toast&&<div className="toast">{toast}</div>}
+ </>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
